@@ -29,65 +29,9 @@ export const pushToDataLayer = (payload, isEcommerce = false) => {
 
     window.dataLayer.push(payload);
 
-    // Direct Meta Pixel (fbq) bridge to guarantee extension/browser tracking
-    if (typeof window !== 'undefined') {
-      window.fbq = window.fbq || function() {
-        (window.fbq.q = window.fbq.q || []).push(arguments);
-      };
-      try {
-        const ev = payload.event;
-        const dynamicTestCode = (typeof window !== 'undefined' && window.__HERBALHUB_PIXEL_TEST_CODE__) ? window.__HERBALHUB_PIXEL_TEST_CODE__ : '';
-        const testCodeOpt = dynamicTestCode ? { test_event_code: dynamicTestCode } : undefined;
-        const trackFbq = (eventName, params = {}) => {
-          if (testCodeOpt) {
-            window.fbq('track', eventName, params, testCodeOpt);
-          } else {
-            window.fbq('track', eventName, params);
-          }
-        };
-        if (ev === 'page_view') {
-          trackFbq('PageView', {});
-        } else if (ev === 'view_item') {
-          const item = payload.ecommerce?.items?.[0] || {};
-          trackFbq('ViewContent', {
-            content_type: 'product',
-            content_ids: [String(item.item_id || item.id || '')],
-            content_name: String(item.item_name || item.name || ''),
-            ...(item.item_category ? { content_category: String(item.item_category) } : {}),
-            value: Number(payload.ecommerce?.value || item.price || 0),
-            currency: String(payload.ecommerce?.currency || 'BDT')
-          });
-        } else if (ev === 'add_to_cart') {
-          const items = payload.ecommerce?.items || [];
-          trackFbq('AddToCart', {
-            content_type: 'product',
-            content_ids: items.map(i => String(i.item_id || i.id || '')),
-            value: Number(payload.ecommerce?.value || 0),
-            currency: String(payload.ecommerce?.currency || 'BDT')
-          });
-        } else if (ev === 'begin_checkout') {
-          const items = payload.ecommerce?.items || [];
-          trackFbq('InitiateCheckout', {
-            content_type: 'product',
-            content_ids: items.map(i => String(i.item_id || i.id || '')),
-            value: Number(payload.ecommerce?.value || 0),
-            currency: String(payload.ecommerce?.currency || 'BDT'),
-            num_items: items.length
-          });
-        } else if (ev === 'purchase') {
-          const items = payload.ecommerce?.items || [];
-          trackFbq('Purchase', {
-            content_type: 'product',
-            content_ids: items.map(i => String(i.item_id || i.id || '')),
-            value: Number(payload.ecommerce?.value || 0),
-            currency: String(payload.ecommerce?.currency || 'BDT'),
-            num_items: items.length
-          });
-        }
-      } catch (fbErr) {
-        // silent fail
-      }
-    }
+    // Meta Pixel events are fired by GTM tags (reading this dataLayer).
+    // Do NOT define/call window.fbq here: a fake fbq stub hijacks GTM's pixel
+    // loader, so fbevents.js never initializes and no events reach Meta.
 
     if (process.env.NODE_ENV === 'development') {
       console.log('[DataLayer Event]', payload.event, payload);
