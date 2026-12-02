@@ -7,7 +7,8 @@
 // /product/<old-slug>  ->  /product/<new-slug>
 export const productSlugRedirects = {
   // 'old-product-slug': 'new-product-slug',
-  'dia-3-diabetes-care-with-free-diabetes-test-machine': 'dia-3-2-pack-combo-free-pcl-care-meter',
+  'dia-3-diabetes-care-with-free-diabetes-test-machine': 'dia-3-2-pack-combo-offer',
+  'dia-3-2-pack-combo-free-pcl-care-meter': 'dia-3-2-pack-combo-offer',
   'pain-relief-200gm': 'herbal-massage-oil-200gm',
   'gasto-detox-100gm': 'gastro-detox-100gm',
   'dexton-herbal-coughf': 'dexton-herbal-syrup',
