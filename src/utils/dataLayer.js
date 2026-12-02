@@ -641,3 +641,15 @@ export const trackSignUp = (method = 'email') => {
     method: String(method || 'email'),
   });
 };
+
+/**
+ * 14. contact
+ * Triggered when a visitor taps a WhatsApp or phone link.
+ * Sends only the channel, never product or page details.
+ */
+export const trackContact = (method) => {
+  pushToDataLayer({
+    event: 'contact',
+    contact_method: String(method || 'other'),
+  });
+};

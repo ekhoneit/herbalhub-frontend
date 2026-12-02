@@ -33,6 +33,7 @@ const hindSiliguri = Hind_Siliguri({
 
 import Script from "next/script";
 import PageTracker from "@/components/Analytics/PageTracker";
+import ContactTracker from "@/components/Analytics/ContactTracker";
 import { CartDrawerProvider } from "@/context/CartDrawerContext";
 import FloatingCart from "@/components/Cart/FloatingCart";
 // import AiAssistantWidget from "@/components/AiAssistant/AiAssistantWidget";
@@ -70,7 +71,7 @@ export async function generateMetadata() {
       template: "%s | Herbalhub",
     },
     description:
-      "Herbalhub is Bangladesh's trusted herbal & ayurvedic destination. Shop 100% authentic natural health supplements, sugar care, organic food, dietary nutrition & herbal wellness solutions with cash on delivery and fast nationwide shipping.",
+      "Herbalhub is Bangladesh's trusted herbal & ayurvedic destination. Shop 100% authentic natural herbal supplements, organic food, dietary nutrition & herbal wellness products with cash on delivery and fast nationwide shipping.",
     keywords: [
       "herbalhub",
       "herbalhub bd",
@@ -78,7 +79,6 @@ export async function generateMetadata() {
       "herbalhub online shop",
       "herbal products in bangladesh",
       "ayurvedic medicine bangladesh",
-      "diabetes sugar care herbal",
       "dia 3 herbal care",
       "natural supplements bd",
       "organic food bangladesh",
@@ -112,7 +112,7 @@ export async function generateMetadata() {
       siteName: "Herbalhub",
       title: "Herbalhub | 100% Pure Organic & Herbal Care in Bangladesh",
       description:
-        "Discover 100% authentic herbal wellness products, natural health supplements, diabetes care, and organic nutrition with express nationwide delivery across Bangladesh.",
+        "Discover 100% authentic herbal wellness products, natural herbal supplements and organic nutrition with express nationwide delivery across Bangladesh.",
       images: [
         {
           url: "/herbalhub.png",
@@ -126,7 +126,7 @@ export async function generateMetadata() {
       card: "summary_large_image",
       title: "Herbalhub | 100% Pure Organic & Herbal Care in Bangladesh",
       description:
-        "Discover 100% authentic herbal wellness products, natural health supplements, diabetes care, and organic nutrition with express nationwide delivery across Bangladesh.",
+        "Discover 100% authentic herbal wellness products, natural herbal supplements and organic nutrition with express nationwide delivery across Bangladesh.",
       images: ["/herbalhub.png"],
     },
     icons: {
@@ -164,7 +164,7 @@ export default async function RootLayout({ children }) {
         url: SITE_URL,
         name: "Herbalhub | 100% Pure Organic & Herbal Care in Bangladesh",
         description:
-          "Herbalhub is Bangladesh's trusted herbal & ayurvedic destination offering 100% authentic natural health supplements, diabetes care, and organic food with fast delivery nationwide.",
+          "Herbalhub is Bangladesh's trusted herbal & ayurvedic destination offering 100% authentic natural herbal supplements and organic food with fast delivery nationwide.",
         potentialAction: {
           "@type": "SearchAction",
           target: `${SITE_URL}/search?q={search_term_string}`,
@@ -256,6 +256,7 @@ fbq('track', 'PageView');`,
           </>
         ) : null}
         <PageTracker />
+        <ContactTracker />
         <ThemeColorInjector />
         <CartDrawerProvider>
           {children}
