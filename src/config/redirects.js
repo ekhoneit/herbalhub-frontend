@@ -8,16 +8,21 @@
 export const productSlugRedirects = {
   // 'old-product-slug': 'new-product-slug',
   'dia-3-diabetes-care-with-free-diabetes-test-machine': 'dia-3-2-pack-combo-free-pcl-care-meter',
+  'pain-relief-200gm': 'herbal-massage-oil-200gm',
+  'gasto-detox-100gm': 'gastro-detox-100gm',
+  'dexton-herbal-coughf': 'dexton-herbal-syrup',
 };
 
 // /product?category=<old name>  ->  /product?category=<new name>
 export const categoryRedirects = {
   // 'OLD NAME': 'New Name',
   'DIABETES': 'HERBAL CARE',
+  'Natural Suppliment': 'Natural Supplement',
 };
 
 // /product?subCategory=<old name>  ->  /product?subCategory=<new name>
 export const subCategoryRedirects = {
   // 'Old Sub Category': 'New Sub Category',
   'DIABETES': 'HERBAL CARE',
+  'Natural Suppliment': 'Natural Supplement',
 };
