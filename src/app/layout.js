@@ -75,10 +75,10 @@ export async function generateMetadata() {
     keywords: [
       "herbalhub",
       "herbalhub bd",
-      "herbalhubbd.com",
+      new URL(SITE_URL).host.replace(/^www\./, ""),
       "herbalhub online shop",
       "herbal products in bangladesh",
-      "ayurvedic medicine bangladesh",
+      "ayurvedic products bangladesh",
       "dia 3 herbal care",
       "natural supplements bd",
       "organic food bangladesh",

@@ -1,5 +1,7 @@
 import Container from "@/components/Shared/Container";
 
+const SITE_HOST = new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://herbalhubbd.com").host.replace(/^www\./, "");
+
 export const metadata = {
   title: "Privacy Policy | Herbalhub",
   description: "Learn how Herbalhub collects, uses, and protects your personal information.",
@@ -22,7 +24,7 @@ export default function PrivacyPolicyPage() {
           <section className="space-y-3">
             <h2 className="text-xl font-bold text-slate-900">1. Information We Collect</h2>
             <p className="text-sm leading-relaxed text-slate-600">
-              At Herbalhub (herbalhubbd.com), we respect your privacy and are committed to protecting personal data. When you place an order or interact with our store, we collect necessary contact information including your recipient name, delivery address, phone number, and optional email address exclusively for order processing, logistics dispatch, and customer support.
+              At Herbalhub ({SITE_HOST}), we respect your privacy and are committed to protecting personal data. When you place an order or interact with our store, we collect necessary contact information including your recipient name, delivery address, phone number, and optional email address exclusively for order processing, logistics dispatch, and customer support.
             </p>
           </section>
 
