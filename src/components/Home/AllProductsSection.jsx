@@ -6,12 +6,10 @@ import { ArrowRight } from "lucide-react";
 import Container from "@/components/Shared/Container";
 import ProductCard from "@/components/Shared/ProductCard";
 import QuickViewModal from "@/components/Shared/QuickViewModal";
-import useViewItemList from "@/hooks/useViewItemList";
 
 export default function AllProductsSection({ products = [] }) {
     const [selectedProduct, setSelectedProduct] = useState(null);
     const [isModalOpen, setIsModalOpen] = useState(false);
-    const sectionRef = useViewItemList(products, 'All Products', 'all_products');
 
     if (!products || products.length === 0) return null;
 
@@ -24,7 +22,7 @@ export default function AllProductsSection({ products = [] }) {
     const displayProducts = products.slice(0, 10);
 
     return (
-        <section ref={sectionRef} className="py-8 bg-white">
+        <section className="py-8 bg-white">
             <Container>
                 {/* Header with THE FULL CATALOGUE tag and View all products link */}
                 <div className="flex items-end justify-between gap-3 mb-5">

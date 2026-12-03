@@ -6,12 +6,10 @@ import { ArrowRight } from "lucide-react";
 import Container from "@/components/Shared/Container";
 import ProductCard from "@/components/Shared/ProductCard";
 import QuickViewModal from "@/components/Shared/QuickViewModal";
-import useViewItemList from "@/hooks/useViewItemList";
 
 export default function NewArrivalSection({ products = [] }) {
     const [selectedProduct, setSelectedProduct] = useState(null);
     const [isModalOpen, setIsModalOpen] = useState(false);
-    const sectionRef = useViewItemList(products, 'New Arrivals', 'new_arrivals');
 
     if (!products || products.length === 0) return null;
 
@@ -24,7 +22,7 @@ export default function NewArrivalSection({ products = [] }) {
     };
 
     return (
-        <section ref={sectionRef} className="py-8 bg-white border-b border-slate-100">
+        <section className="py-8 bg-white border-b border-slate-100">
             <Container>
                 {/* Header */}
                 <div className="flex items-end justify-between gap-3 mb-5">

@@ -33,7 +33,6 @@ const hindSiliguri = Hind_Siliguri({
 
 import Script from "next/script";
 import PageTracker from "@/components/Analytics/PageTracker";
-import ContactTracker from "@/components/Analytics/ContactTracker";
 import { CartDrawerProvider } from "@/context/CartDrawerContext";
 import FloatingCart from "@/components/Cart/FloatingCart";
 // import AiAssistantWidget from "@/components/AiAssistant/AiAssistantWidget";
@@ -256,7 +255,6 @@ fbq('track', 'PageView');`,
           </>
         ) : null}
         <PageTracker />
-        <ContactTracker />
         <ThemeColorInjector />
         <CartDrawerProvider>
           {children}
