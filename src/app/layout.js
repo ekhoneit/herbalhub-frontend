@@ -1,35 +1,6 @@
-import {
-  Inter,
-  Manrope,
-  Hind_Siliguri,
-  Plus_Jakarta_Sans,
-} from "next/font/google";
 import "./globals.css";
 import { Toaster } from "react-hot-toast";
-
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
-});
-
-const manrope = Manrope({
-  variable: "--font-manrope",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-});
-
-const plusJakartaSans = Plus_Jakarta_Sans({
-  variable: "--font-plus-jakarta",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
-});
-
-const hindSiliguri = Hind_Siliguri({
-  variable: "--font-hind-siliguri",
-  subsets: ["bengali", "latin"],
-  weight: ["300", "400", "500", "600", "700"],
-});
+import { inter, manrope, plusJakartaSans, hindSiliguriStyle } from "./fonts";
 
 import Script from "next/script";
 import PageTracker from "@/components/Analytics/PageTracker";
@@ -197,7 +168,8 @@ export default async function RootLayout({ children }) {
         />
       </head>
       <body
-        className={`${plusJakartaSans.variable} ${inter.variable} ${manrope.variable} ${hindSiliguri.variable} antialiased min-h-screen flex flex-col bg-white text-slate-800`}
+        style={hindSiliguriStyle}
+        className={`${plusJakartaSans.variable} ${inter.variable} ${manrope.variable} antialiased min-h-screen flex flex-col bg-white text-slate-800`}
       >
         {dynamicGtmId ? (
         <Script
