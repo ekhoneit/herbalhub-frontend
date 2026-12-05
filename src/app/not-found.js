@@ -38,7 +38,7 @@ export default async function NotFound() {
     // Default fallback categories if database returns empty
     const displayCategories = categories.length > 0 ? categories : [
         { id: 1, name: "Herbal Care" },
-        { id: 2, name: "Natural Supplement" },
+        { id: 2, name: "Natural Wellness" },
         { id: 3, name: "Healthy Foods" },
         { id: 4, name: "Immunity Booster" },
         { id: 5, name: "Herbal Remedies" },

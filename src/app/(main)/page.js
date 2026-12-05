@@ -6,7 +6,7 @@ import AllProductsSection from "@/components/Home/AllProductsSection";
 import { apiClient } from "@/lib/apiClient";
 
 export const metadata = {
-  description: "Herbalhub is a trusted online herbal store in Bangladesh. Shop authentic herbal products, natural supplements and healthy foods with cash on delivery and fast nationwide shipping.",
+  description: "Herbalhub is a trusted online herbal store in Bangladesh. Shop authentic herbal products, natural wellness items and healthy foods with cash on delivery and fast nationwide shipping.",
   alternates: {
     canonical: process.env.NEXT_PUBLIC_SITE_URL,
   },

@@ -41,10 +41,11 @@ import PromotionalPopup from "@/components/Shared/PromotionalPopup";
 import ThemeColorInjector from "@/components/Shared/ThemeColorInjector";
 import ScrollToTop from "@/components/Shared/ScrollToTop";
 
-const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || "GTM-NHMQHJNC";
+// GTM comes from Admin -> Branding Settings (or NEXT_PUBLIC_GTM_ID); no GTM when neither is set
+const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || "";
 
 const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://herbalhubbd.com";
+  process.env.NEXT_PUBLIC_SITE_URL || "https://shukriabd.com";
 
 export async function generateMetadata() {
   let faviconUrl = "/herbalhub-favicon.png";
@@ -70,7 +71,7 @@ export async function generateMetadata() {
       template: "%s | Herbalhub",
     },
     description:
-      "Herbalhub is Bangladesh's trusted herbal & ayurvedic destination. Shop 100% authentic natural herbal supplements, organic food, dietary nutrition & herbal wellness products with cash on delivery and fast nationwide shipping.",
+      "Herbalhub is Bangladesh's trusted herbal & ayurvedic destination. Shop 100% authentic natural herbal products, organic food & herbal wellness items with cash on delivery and fast nationwide shipping.",
     keywords: [
       "herbalhub",
       "herbalhub bd",
@@ -79,7 +80,7 @@ export async function generateMetadata() {
       "herbal products in bangladesh",
       "ayurvedic products bangladesh",
       "dia 3 herbal care",
-      "natural supplements bd",
+      "natural herbal products bd",
       "organic food bangladesh",
       "herbal wellness online bd",
       "pure herbal shop bangladesh",
@@ -111,7 +112,7 @@ export async function generateMetadata() {
       siteName: "Herbalhub",
       title: "Herbalhub | 100% Pure Organic & Herbal Care in Bangladesh",
       description:
-        "Discover 100% authentic herbal wellness products, natural herbal supplements and organic nutrition with express nationwide delivery across Bangladesh.",
+        "Discover 100% authentic herbal wellness products, natural herbal items and organic food with express nationwide delivery across Bangladesh.",
       images: [
         {
           url: "/herbalhub.png",
@@ -125,7 +126,7 @@ export async function generateMetadata() {
       card: "summary_large_image",
       title: "Herbalhub | 100% Pure Organic & Herbal Care in Bangladesh",
       description:
-        "Discover 100% authentic herbal wellness products, natural herbal supplements and organic nutrition with express nationwide delivery across Bangladesh.",
+        "Discover 100% authentic herbal wellness products, natural herbal items and organic food with express nationwide delivery across Bangladesh.",
       images: ["/herbalhub.png"],
     },
     icons: {
@@ -163,7 +164,7 @@ export default async function RootLayout({ children }) {
         url: SITE_URL,
         name: "Herbalhub | 100% Pure Organic & Herbal Care in Bangladesh",
         description:
-          "Herbalhub is Bangladesh's trusted herbal & ayurvedic destination offering 100% authentic natural herbal supplements and organic food with fast delivery nationwide.",
+          "Herbalhub is Bangladesh's trusted herbal & ayurvedic destination offering 100% authentic natural herbal products and organic food with fast delivery nationwide.",
         potentialAction: {
           "@type": "SearchAction",
           target: `${SITE_URL}/search?q={search_term_string}`,
@@ -198,6 +199,7 @@ export default async function RootLayout({ children }) {
       <body
         className={`${plusJakartaSans.variable} ${inter.variable} ${manrope.variable} ${hindSiliguri.variable} antialiased min-h-screen flex flex-col bg-white text-slate-800`}
       >
+        {dynamicGtmId ? (
         <Script
           id="google-tag-manager"
           strategy="afterInteractive"
@@ -209,6 +211,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 })(window,document,'script','dataLayer','${dynamicGtmId}');`,
           }}
         />
+        ) : null}
         <script
           id="ld-json"
           type="application/ld+json"
@@ -216,6 +219,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             __html: JSON.stringify(organizationSchema),
           }}
         />
+        {dynamicGtmId ? (
         <noscript>
           <iframe
             src={`https://www.googletagmanager.com/ns.html?id=${dynamicGtmId}`}
@@ -224,6 +228,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             style={{ display: "none", visibility: "hidden" }}
           />
         </noscript>
+        ) : null}
                 {/* Dynamic Meta Pixel - Configured via Admin Branding Settings */}
         {dynamicPixelId ? (
           <>

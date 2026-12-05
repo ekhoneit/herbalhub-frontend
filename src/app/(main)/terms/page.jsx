@@ -22,7 +22,7 @@ export default function TermsPage() {
           <section className="space-y-3">
             <h2 className="text-xl font-bold text-slate-900">1. Authentic Wellness Offerings</h2>
             <p className="text-sm leading-relaxed text-slate-600">
-              Herbalhub provides authentic organic herbal teas, nutritional supplements, and natural care products. Information presented on this website is for general educational and wellness purposes and should not be construed as medical advice. Customers with specific health conditions should consult licensed medical practitioners.
+              Herbalhub provides authentic organic herbal teas, natural food items, and natural care products. Information presented on this website is for general educational and wellness purposes and should not be construed as medical advice. Customers with specific health conditions should consult licensed medical practitioners.
             </p>
           </section>
 

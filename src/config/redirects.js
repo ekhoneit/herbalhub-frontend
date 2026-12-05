@@ -18,12 +18,14 @@ export const productSlugRedirects = {
 export const categoryRedirects = {
   // 'OLD NAME': 'New Name',
   'DIABETES': 'HERBAL CARE',
-  'Natural Suppliment': 'Natural Supplement',
+  'Natural Suppliment': 'Natural Wellness',
+  'Natural Supplement': 'Natural Wellness',
 };
 
 // /product?subCategory=<old name>  ->  /product?subCategory=<new name>
 export const subCategoryRedirects = {
   // 'Old Sub Category': 'New Sub Category',
   'DIABETES': 'HERBAL CARE',
-  'Natural Suppliment': 'Natural Supplement',
+  'Natural Suppliment': 'Natural Wellness',
+  'Natural Supplement': 'Natural Wellness',
 };

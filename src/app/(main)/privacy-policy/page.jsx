@@ -1,6 +1,6 @@
 import Container from "@/components/Shared/Container";
 
-const SITE_HOST = new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://herbalhubbd.com").host.replace(/^www\./, "");
+const SITE_HOST = new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://shukriabd.com").host.replace(/^www\./, "");
 
 export const metadata = {
   title: "Privacy Policy | Herbalhub",
