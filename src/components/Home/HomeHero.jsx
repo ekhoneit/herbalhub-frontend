@@ -19,7 +19,7 @@ export default function HomeHero({ heroSliders = [], featuredProducts = [] }) {
             id: 1,
             badge: "100% ORGANIC & NATURAL CARE",
             title: "Pure Ayurvedic & Herbal Wellness for Everyday Health",
-            description: "Experience the purity of nature — 100% natural, safe, and authentic herbal remedies delivered to your doorstep.",
+            description: "Experience the purity of nature — 100% natural, safe, and authentic herbal products delivered to your doorstep.",
             buttonText: "Shop now",
             buttonLink: "/product",
             categoryText: "Browse Herbal Care",

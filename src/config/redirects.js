@@ -12,6 +12,7 @@ export const productSlugRedirects = {
   'pain-relief-200gm': 'herbal-massage-oil-200gm',
   'gasto-detox-100gm': 'gastro-detox-100gm',
   'dexton-herbal-coughf': 'dexton-herbal-syrup',
+  'power-booster': 'herbal-honey-mix',
 };
 
 // /product?category=<old name>  ->  /product?category=<new name>

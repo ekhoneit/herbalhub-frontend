@@ -40,8 +40,8 @@ export default async function NotFound() {
         { id: 1, name: "Herbal Care" },
         { id: 2, name: "Natural Wellness" },
         { id: 3, name: "Healthy Foods" },
-        { id: 4, name: "Immunity Booster" },
-        { id: 5, name: "Herbal Remedies" },
+        { id: 4, name: "Organic Foods" },
+        { id: 5, name: "Herbal Products" },
         { id: 6, name: "Daily Wellness" }
     ];
 
